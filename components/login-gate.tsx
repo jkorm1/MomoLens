@@ -6,10 +6,13 @@ import {
   LockKeyhole,
   Sparkles,
   LoaderCircle,
+  Eye,
+  EyeOff,
 } from "lucide-react";
 
 export function LoginGate({ onUnlock }: { onUnlock: (name: string) => void }) {
   const [code, setCode] = useState("");
+  const [showCode, setShowCode] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -99,14 +102,40 @@ export function LoginGate({ onUnlock }: { onUnlock: (name: string) => void }) {
           </p>
           <form onSubmit={submit}>
             <label htmlFor="access-code">Access code</label>
-            <input
-              id="access-code"
-              value={code}
-              onChange={(e) => setCode(e.target.value)}
-              placeholder="Enter your access code"
-              autoComplete="off"
-              required
-            />
+            <div style={{ position: "relative" }}>
+              <input
+                id="access-code"
+                type={showCode ? "text" : "password"}
+                value={code}
+                onChange={(e) => setCode(e.target.value)}
+                placeholder="Enter your access code"
+                autoComplete="off"
+                required
+                style={{ paddingRight: "44px", width: "100%" }}
+              />
+              <button
+                type="button"
+                onClick={() => setShowCode((v) => !v)}
+                aria-label={showCode ? "Hide access code" : "Show access code"}
+                aria-pressed={showCode}
+                style={{
+                  position: "absolute",
+                  right: "12px",
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  background: "none",
+                  border: "none",
+                  padding: 0,
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                  color: "inherit",
+                  opacity: 0.6,
+                }}
+              >
+                {showCode ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
             <button className="primary-button login-submit" disabled={busy}>
               {busy ? <LoaderCircle className="spin" size={17} /> : null}
               Unlock dashboard
@@ -119,6 +148,7 @@ export function LoginGate({ onUnlock }: { onUnlock: (name: string) => void }) {
             )}
           </form>
           <button
+            type="button"
             className="demo-link"
             onClick={() => setCode("DEMO-MOMO-2026")}
           >
